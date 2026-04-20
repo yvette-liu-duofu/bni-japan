@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>劉亦中 Yvette Liu | バリアフリー総合ソリューション</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #C41E3A;
+  --red-dark: #9B1B30;
+  --gold: #D4A853;
+  --navy: #1A1F36;
+  --charcoal: #2D3142;
+  --warm-gray: #F5F0EB;
+  --cream: #FAF8F5;
+  --text: #333333;
+  --text-light: #666666;
+  --white: #FFFFFF;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  color: var(--text);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--charcoal) 50%, var(--red-dark) 100%);
+  color: var(--white);
+  padding: 60px 24px 50px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 70%, rgba(196,30,58,0.15) 0%, transparent 50%),
+              radial-gradient(circle at 70% 30%, rgba(212,168,83,0.1) 0%, transparent 50%);
+  animation: shimmer 20s ease infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-5%, 5%); }
+}
+
+.hero-content { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+
+.bni-badge {
+  display: inline-block;
+  background: var(--red);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+}
+
+.hero-name {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  letter-spacing: 2px;
+}
+
+.hero-name-en {
+  font-size: 18px;
+  font-weight: 300;
+  letter-spacing: 4px;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 16px;
+}
+
+.hero-title {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.hero-company {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--gold);
+  letter-spacing: 1px;
+  margin-bottom: 24px;
+}
+
+.hero-tagline {
+  display: inline-block;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 10px 28px;
+  letter-spacing: 3px;
+  margin-bottom: 24px;
+}
+
+.hero-en-tagline {
+  font-size: 12px;
+  color: rgba(255,255,255,0.65);
+  font-style: italic;
+  letter-spacing: 1px;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+/* Award banner */
+.award-bar {
+  background: var(--gold);
+  color: var(--navy);
+  text-align: center;
+  padding: 12px 24px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Container */
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Section */
+.section {
+  padding: 40px 0;
+}
+
+.section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.section-divider {
+  width: 40px;
+  height: 3px;
+  background: var(--red);
+  margin-bottom: 24px;
+}
+
+/* About section */
+.about-section {
+  background: var(--white);
+  padding: 40px 0;
+}
+
+.about-intro {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+.about-highlight {
+  background: linear-gradient(120deg, transparent 0%, transparent 50%, rgba(212,168,83,0.25) 50%, rgba(212,168,83,0.25) 100%);
+  font-weight: 700;
+  color: var(--navy);
+  padding: 0 2px;
+}
+
+/* Service cards */
+.service-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.service-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 24px 18px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  transition: transform 0.2s;
+}
+
+.service-card:hover { transform: translateY(-2px); }
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 3px;
+  background: var(--red);
+}
+
+.service-icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.service-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+.service-desc {
+  font-size: 12px;
+  color: var(--text-light);
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+/* Client logos */
+.clients-section {
+  background: var(--white);
+  padding: 40px 0;
+}
+
+.client-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.client-tag {
+  background: var(--warm-gray);
+  color: var(--charcoal);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+/* I NEED / I HAVE */
+.need-have-section {
+  padding: 40px 0;
+}
+
+.nh-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.nh-block {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 28px 24px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.nh-block.need { border-left: 4px solid var(--red); }
+.nh-block.have { border-left: 4px solid var(--gold); }
+
+.nh-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.nh-block.need .nh-label { color: var(--red); }
+.nh-block.have .nh-label { color: var(--gold); }
+
+.nh-item {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.nh-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+.nh-item-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.nh-item-desc {
+  font-size: 12px;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* Keyword CTA */
+.keyword-section {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--red-dark) 100%);
+  color: var(--white);
+  text-align: center;
+  padding: 48px 24px;
+}
+
+.keyword-formula {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+}
+
+.keyword-formula .times {
+  color: var(--gold);
+  margin: 0 8px;
+}
+
+.keyword-equals {
+  font-size: 20px;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.keyword-cta {
+  font-size: 14px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.8;
+}
+
+/* Contact */
+.contact-section {
+  padding: 40px 0 60px;
+  text-align: center;
+}
+
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #06C755;
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 700;
+  padding: 14px 40px;
+  border-radius: 30px;
+  text-decoration: none;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 12px rgba(6,199,85,0.25);
+}
+
+.contact-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(6,199,85,0.35);
+}
+
+.contact-sub {
+  font-size: 12px;
+  color: var(--text-light);
+  margin-bottom: 8px;
+}
+
+.contact-links {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+
+.contact-links a {
+  font-size: 13px;
+  color: var(--navy);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.contact-links a:hover {
+  color: var(--red);
+}
+
+/* Footer */
+.footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.4);
+  text-align: center;
+  padding: 32px 24px;
+  font-size: 11px;
+}
+
+.footer-logos {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-bottom: 16px;
+}
+
+.footer-logos a {
+  font-size: 13px;
+  color: rgba(255,255,255,0.75);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.footer-logos a:hover {
+  color: var(--gold);
+}
+
+.footer-logos .logo-sub {
+  font-size: 10px;
+  color: rgba(255,255,255,0.45);
+  font-weight: 400;
+}
+
+.footer-divider {
+  color: rgba(255,255,255,0.2);
+  font-size: 13px;
+  align-self: center;
+}
+
+/* English subtitle */
+.en-sub {
+  font-size: 11px;
+  color: var(--text-light);
+  font-weight: 400;
+  display: block;
+  margin-top: 2px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .hero-name { font-size: 28px; }
+  .hero-tagline { font-size: 14px; padding: 8px 20px; }
+  .service-grid { grid-template-columns: 1fr; }
+  .keyword-formula { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="bni-badge">BNI 華榮分會 Hua Rong Chapter</div>
+    <h1 class="hero-name">劉亦中</h1>
+    <p class="hero-name-en">YVETTE LIU</p>
+    <p class="hero-title">副社長 ｜ Vice General Manager</p>
+    <p class="hero-company">多扶事業 Duofu Care & Service</p>
+    <div class="hero-tagline">バリアフリー総合ソリューション</div>
+    <p class="hero-en-tagline">Making travel and life accessible for everyone<br>— Taiwan's #1 barrier-free service provider</p>
+  </div>
+</section>
+
+<!-- Award -->
+<div class="award-bar">
+  🏆 2025年 台湾国家人材発展賞 受賞 ｜ ISO 21902 推進
+</div>
+
+<!-- About -->
+<section class="about-section">
+  <div class="container">
+    <p class="section-label">About</p>
+    <h2 class="section-title">多扶について</h2>
+    <div class="section-divider"></div>
+    <p class="about-intro">
+      多扶事業（Duofu Care & Service）は、台湾で<span class="about-highlight">16年以上</span>にわたりバリアフリーサービスを提供する総合ソリューション企業です。台湾初の「高齢者と障がい者向け旅行専用SOP」と「バリアフリー旅行コンシェルジュ」のトレーニングを開発。<span class="about-highlight">バリアフリー旅行・医療送迎・移動補助具レンタル</span>の3つの柱で、ご家族全員が一緒に旅を楽しめる環境を提供しています。
+    </p>
+    <p class="about-intro">
+      台湾全土から鹿児島・沖縄・北海道・南アフリカまで、<span class="about-highlight">数千組のご家族</span>をバリアフリー旅行にお連れしました。インバウンド・アウトバウンド双方向に対応可能で、お客様のニーズに基づいた最適な旅行プランをご提供します。
+    </p>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="section">
+  <div class="container">
+    <p class="section-label">What I Do</p>
+    <h2 class="section-title">4つのコアサービス</h2>
+    <div class="section-divider"></div>
+
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="service-icon">🚐</div>
+        <h3 class="service-name">ユニバーサルツーリズム</h3>
+        <p class="service-desc">台日双方向のバリアフリー旅行企画。車いす・シニア・介助が必要なご家族に対応。</p>
+        <span class="en-sub">Universal Tourism — Taiwan ⇄ Japan</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🎓</div>
+        <h3 class="service-name">プロドライバー育成</h3>
+        <p class="service-desc">台湾唯一のバリアフリー専門ドライバー認定研修。2026年5月開講。</p>
+        <span class="en-sub">Professional Driver Training</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🏢</div>
+        <h3 class="service-name">アクセシビリティ環境監査</h3>
+        <p class="service-desc">企業・自治体・観光施設のバリアフリー環境診断と改善提案。</p>
+        <span class="en-sub">Accessibility Audit</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <h3 class="service-name">ESG・SDGsコンサル</h3>
+        <p class="service-desc">バリアフリーを企業ESGの社会（S）指標として実装。企業研修1,600名以上の実績。</p>
+        <span class="en-sub">ESG & SDGs Consulting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Clients -->
+<section class="clients-section">
+  <div class="container">
+    <p class="section-label">Track Record</p>
+    <h2 class="section-title">顧客実績</h2>
+    <div class="section-divider"></div>
+    <div class="client-list">
+      <span class="client-tag">乙武洋匡 氏</span>
+      <span class="client-tag">ニック・ヴィジチック 氏</span>
+      <span class="client-tag">国立故宮博物院</span>
+      <span class="client-tag">凱基人壽</span>
+      <span class="client-tag">台北市政府</span>
+      <span class="client-tag">新竹市政府</span>
+      <span class="client-tag">基隆市政府</span>
+      <span class="client-tag">Uber 台湾</span>
+    </div>
+  </div>
+</section>
+
+<!-- I NEED / I HAVE -->
+<section class="need-have-section">
+  <div class="container">
+    <div class="nh-grid">
+
+      <div class="nh-block need">
+        <p class="nh-label">🔍 I Need — 探しているパートナー</p>
+
+        <div class="nh-item">
+          <h4 class="nh-item-title">福祉車両事業者(介護タクシー)</h4>
+          <p class="nh-item-desc">台湾からの旅行者を受入れる地上パートナーを探しています<br><span class="en-sub">Ground partners for Taiwanese travelers in Japan</span></p>
+        </div>
+
+        <div class="nh-item">
+          <h4 class="nh-item-title">観光協会・DMO・バリアフリー宿泊施設</h4>
+          <p class="nh-item-desc">車いす・シニア向け旅行ルートを一緒に開発したい<br><span class="en-sub">Co-develop accessible travel routes</span></p>
+        </div>
+
+        <div class="nh-item">
+          <h4 class="nh-item-title">福祉ドライバー研修パートナー</h4>
+          <p class="nh-item-desc">研修プログラムの国際連携を検討中<br><span class="en-sub">International training program collaboration</span></p>
+        </div>
+      </div>
+
+      <div class="nh-block have">
+        <p class="nh-label">💎 I Have — 提供できるリソース</p>
+
+        <div class="nh-item">
+          <h4 class="nh-item-title">台湾バリアフリー旅行市場へのゲートウェイ</h4>
+          <p class="nh-item-desc">日本の事業者が台湾市場に参入する最適な窓口です<br><span class="en-sub">Your gateway to Taiwan's accessible travel market</span></p>
+        </div>
+
+        <div class="nh-item">
+          <h4 class="nh-item-title">企業向けバリアフリー研修 & ESGコンサル</h4>
+          <p class="nh-item-desc">1,600名以上の研修実績(Uber台湾を含む)<br><span class="en-sub">Corporate training with 1,600+ participants</span></p>
+        </div>
+
+        <div class="nh-item">
+          <h4 class="nh-item-title">アジア6カ国のBNIネットワーク</h4>
+          <p class="nh-item-desc">台湾・日本・韓国・フィリピン・ベトナム・タイ<br><span class="en-sub">BNI connections across 6 Asian countries</span></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Keyword CTA -->
+<section class="keyword-section">
+  <p class="keyword-formula">
+    「バリアフリー」<span class="times">×</span>「台湾」
+  </p>
+  <p class="keyword-equals">＝ 多扶 Duofu</p>
+  <p class="keyword-cta">
+    この2つのキーワードで思い浮かんだら、<br>ぜひ私にお繋ぎください。
+  </p>
+</section>
+
+<!-- Contact -->
+<section class="contact-section">
+  <div class="container">
+    <p class="section-label">Contact</p>
+    <h2 class="section-title" style="margin-bottom:20px;">お気軽にご連絡ください</h2>
+    <a href="https://line.me/ti/p/zfYxcKKlQA" class="contact-btn" target="_blank" rel="noopener">
+      💬 LINE で繋がる
+    </a>
+    <p class="contact-sub">LINE ID: ycl00325</p>
+    <div class="contact-links">
+      <a href="mailto:yichung@duofu.com.tw">📧 yichung@duofu.com.tw</a>
+      <a href="https://www.linkedin.com/in/ycl325/" target="_blank" rel="noopener">💼 LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-logos">
+    <a href="https://www.duofu.com.tw/" target="_blank" rel="noopener">
+      多扶事業
+      <span class="logo-sub">接送・輔具</span>
+    </a>
+    <span class="footer-divider">｜</span>
+    <a href="https://www.dfholidays.com/jp/" target="_blank" rel="noopener">
+      多扶假期
+      <span class="logo-sub">バリアフリー旅行</span>
+    </a>
+    <span class="footer-divider">｜</span>
+    <a href="https://www.dfbda.org/" target="_blank" rel="noopener">
+      多扶協會
+      <span class="logo-sub">研修・教育</span>
+    </a>
+  </div>
+  <p>Duofu Care & Service ｜ Duofu Holidays ｜ Duofu Association</p>
+</footer>
+
+</body>
+</html>
